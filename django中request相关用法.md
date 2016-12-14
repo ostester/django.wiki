@@ -6,7 +6,7 @@
  
 ### request的其他信息：
     request.META 是一个python字典，包含了所有本次http请求的header信息，比如用户ip地址、用户Agent(通常是浏览器的名称和版本号)。
-        注：header信息完整列表取决于用户所发送的header信息和服务器端设置的header信息。这个字典中常见的键值如：
+      注:header信息完整列表取决于用户所发送的header信息和服务器端设置的header信息。这个字典中常见的键值如：
         1. HTTP_REFERER :进站前链接网页，如果有的话，(需要注意：它是REFERRER的笔误)
         2.  HTTP_USER_AGENT : 用户浏览器的user-agent字符串。 例如："Mozilla/5.0 (X11; U; Linux i686; fr-FR; rv:1.8.1.17)       Gecko/20080829 Firefox/2.0.0.17" 
         3.REMOTE_ADDR :客户端ip,如：“127.0.0.1” ，若申请是经过代理服务器的话,那么它可能是以逗号分隔的多个ip地址，如："12.345.67.89,23.456.78.90"
@@ -18,18 +18,18 @@ def ua_display_bad(request):
   return HttpResponse("Your browser is %s" % ua)
 ```
 #### GOOD (VERSION 1)
-`
+```
 def ua_display_good1(request):
   try:
     ua = request.META['HTTP_USER_AGENT']
   except KeyError:
     ua = 'unknown'
   return HttpResponse("Your browser is %s" % ua)
-`
+```
 #### GOOD (VERSION 2)
-`
+```
 def ua_display_good2(request):
   ua = request.META.get('HTTP_USER_AGENT', 'unknown')
   return HttpResponse("Your browser is %s" % ua)
-`
+```
  
