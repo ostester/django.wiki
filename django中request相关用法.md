@@ -1,5 +1,5 @@
 ### URL相关信息 
-    * HttpRquest对象包含当前请求url的一些信息，通过这些信息,你可以获得正在访问这个页面的用户，或者使用的浏览器：
+    HttpRquest对象包含当前请求url的一些信息，通过这些信息,你可以获得正在访问这个页面的用户，或者使用的浏览器：
        1. request.path :除域名以外的请求路径，以正斜杠开头，例：“/hello/”
        2. request.get_host() : 主机名或者域名，例:"127.0.0.1:8000" or “https://github.com”
        3. request.get_full_path() :请求路径，可能包含查询字符串，例：“/hello/?print=true”
@@ -36,4 +36,3 @@ def ua_display_good2(request):
   ua = request.META.get('HTTP_USER_AGENT', 'unknown')
   return HttpResponse("Your browser is %s" % ua)
 ```
- 
