@@ -10,9 +10,7 @@
         1. HTTP_REFERER :进站前链接网页，如果有的话，(需要注意：它是REFERRER的笔误)
         2.  HTTP_USER_AGENT : 用户浏览器的user-agent字符串。 例如："Mozilla/5.0 (X11; U; Linux i686; fr-FR; rv:1.8.1.17)       Gecko/20080829 Firefox/2.0.0.17" 
         3.REMOTE_ADDR :客户端ip,如：“127.0.0.1” ，若申请是经过代理服务器的话,那么它可能是以逗号分隔的多个ip地址，如："12.345.67.89,23.456.78.90"
-        注:因为request.META是一个普通的python字典,因此当视图访问一个不存在的键时,会触发一个KeyError异常。
-（HTTP header信息是由用户的浏览器所提交的、不应该给予信任的“额外”数据，因此你总是应该好好设计你的应用以便当一个特定的Header数据不存在时，给出一个优雅的回应。）你应该用 try/except 语句，或者用Python字典的 get() 方法来处理这些“可能不存在的键”：
-
+注:因为request.META是一个普通的python字典,因此当视图访问一个不存在的键时,会触发一个KeyError异常。(HTTP header信息是由用户的浏览器所提交的、不应该给予信任的“额外”数据，因此你总是应该好好设计你的应用以便当一个特定的Header数据不存在时，给出一个优雅的回应。)你应该用 try/except 语句，或者用Python字典的 get() 方法来处理这些“可能不存在的键”：
 ```
 #### BAD!
 def ua_display_bad(request):
