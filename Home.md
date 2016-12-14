@@ -1,1 +1,1 @@
-Welcome to the django wiki!
+django框架的笔记
