@@ -12,3 +12,4 @@ class NumberForm(BaseForm):
 ```
 1. 在上面的代码中，如果自定义了forms.CharField(min_length=11,max_length=11)的话,若输入长度不为11位时,会抛出默认的异常提示。
 2. 若想自定义输入数据的长度提示，那么就需要取消设置的长度属性，才能执行def clean()方法中自定义的长度提示。
+3.重点，在自定义验证数据时，一定要return,否则views是拿不到数据的
