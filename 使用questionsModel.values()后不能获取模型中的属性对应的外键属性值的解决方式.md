@@ -6,6 +6,7 @@ class QuestionsModel(models.Model):
 
 ```
 1.在questions模型中，有个author外键
+
 2.使用questions = QuestionsModel.objects.all()
   questionsModel = questions.values()
   这里返回的是一个字典，author改变为一个键值对，非author模型
@@ -14,7 +15,9 @@ class QuestionsModel(models.Model):
 解决方式：
 
 1.遍历questions模型，得到author属性author_id的值。
+
 2.利用值进行查询当前用户的属性。
+
 3.将查询到的用户信息和questions模型同时返回
 ```
    tmp_questions =[]
