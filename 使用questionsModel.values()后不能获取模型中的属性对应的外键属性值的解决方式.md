@@ -12,6 +12,7 @@ class QuestionsModel(models.Model):
   因此，是无法通过auth.username来获取对应的用户信息。
 
 解决方式：
+
 1.遍历questions模型，得到author属性author_id的值。
 2.利用值进行查询当前用户的属性。
 3.将查询到的用户信息和questions模型同时返回
