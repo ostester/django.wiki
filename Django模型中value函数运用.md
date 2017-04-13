@@ -5,8 +5,8 @@
 
 ```
 
-AppDef.objects.values()[{'creator': u'admin', 'apptype_name': u'uc3g', 'apptype_chn_name': u'3G\u95e8\u6237', 
-'note': u'', ...},...]
+AppDef.objects.values()[{'creator': u'admin', 'apptype_name': u'uc3g',
+ 'apptype_chn_name': u'3G\u95e8\u6237', 'note': u'', ...},...]
 ```
 
 当传入参数时，只会列出你指定的参数
